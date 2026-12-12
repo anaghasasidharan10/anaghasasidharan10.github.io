@@ -13,7 +13,9 @@
   --muted: #A8A8A8;     /* secondary text */
   /* Century Gothic if the visitor has it; close lookalikes if not */
   --font: 'Century Gothic', CenturyGothic, 'URW Gothic', 'Avant Garde', 'Questrial', sans-serif;
-  --col: 960px;         /* width of the main column */
+  --col: 960px;         /* width of the home page, top bar and footer */
+  --text: 580px;        /* reading column on portfolio and project pages */
+  --wide: 620px;        /* figures, slightly wider than the text */
   color-scheme: dark;
 }
 
@@ -62,17 +64,19 @@ h1, h2, h3 { line-height: 1.1; margin: 0; font-weight: 700; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tags span { border: 1px solid var(--line); color: var(--muted); border-radius: 20px; padding: 3px 12px; font-size: 13px; }
 
-/* ---------- portfolio and project pages ---------- */
+/* ---------- portfolio and project pages: narrow, centred column ---------- */
+.page.narrow { max-width: calc(var(--text) + 48px); }
+.page.narrow .figure { width: min(var(--wide), calc(100vw - 48px)); margin-left: 50%; transform: translateX(-50%); }
 .page-head { padding: 64px 0 8px; }
 .page-head h1 { font-size: clamp(40px, 6vw, 64px); }
 .challenge { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 28px; }
 .challenge h2 { font-size: 26px; margin-bottom: 6px; }
 .challenge h2 .tag { display: inline-block; background: var(--yellow); color: var(--bg); border-radius: 20px; padding: 2px 12px; font-size: 15px; margin-right: 10px; vertical-align: 4px; }
-/* charts sit on white cards so the default Vega-Lite styling stays readable */
-.figure { background: var(--white); color: #16191C; border-radius: 16px; padding: 20px; margin: 18px 0 0; overflow-x: auto; }
-.figure h3 { font-size: 18px; margin-bottom: 4px; }
-.figure p { font-size: 14px; margin: 0 0 10px; color: #5A6066; }
-.figure .chart { min-height: 200px; }
+/* figure: title above, chart on a white panel, source below */
+.fig-title { font-size: 20px; margin: 36px 0 14px; }
+.figure { background: var(--white); border-radius: 6px; padding: 24px; aspect-ratio: 1 / 0.92; display: grid; place-items: center; overflow-x: auto; }
+.figure .chart { max-width: 100%; }
+.fig-source { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
 .prose h2 { font-size: 28px; color: var(--white); margin: 52px 0 14px; }
 
 /* ---------- footer ---------- */
@@ -85,4 +89,5 @@ footer a:hover { color: var(--yellow); }
 @media (max-width: 720px) {
   .cards { grid-template-columns: 1fr; }
   .hero { padding-top: 56px; }
+  .figure { padding: 14px; aspect-ratio: auto; display: block; }
 }

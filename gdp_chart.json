@@ -1,17 +1,14 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "title": {
-    "text": "UK GDP, 1955\u20132026",
-    "subtitle": "Chained volume measures, seasonally adjusted, \u00a3 million (quarterly). Source: ONS"
-  },
-  "width": "400",
-  "height": 700,
+  "width": 470,
+  "height": 400,
   "data": {
     "url": "gdp_quarterly.csv"
   },
   "mark": {
     "type": "line",
-    "strokeWidth": 2
+    "strokeWidth": 2,
+    "color": "#161616"
   },
   "encoding": {
     "x": {
@@ -22,9 +19,9 @@
     "y": {
       "field": "gdp_m",
       "type": "quantitative",
-      "title": "GDP (\u00a3 million, chained volume)",
+      "title": "GDP (£ million, chained volume)",
       "axis": {
-        "format": ","
+        "format": ",.0f"
       }
     },
     "tooltip": [
@@ -36,9 +33,12 @@
       {
         "field": "gdp_m",
         "type": "quantitative",
-        "title": "GDP (\u00a3m)",
+        "title": "GDP (£m)",
         "format": ","
       }
     ]
+  },
+  "config": {
+    "font": "Century Gothic, URW Gothic, sans-serif"
   }
 }

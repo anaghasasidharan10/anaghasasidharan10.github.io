@@ -1,0 +1,42 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 470,
+  "height": 400,
+  "data": {
+    "url": "https://raw.githubusercontent.com/EconomicsObservatory/api/main/cached_data/ind/infl.json"
+  },
+  "mark": {
+    "type": "line",
+    "color": "#161616",
+    "strokeWidth": 2
+  },
+  "encoding": {
+    "x": {
+      "field": "date",
+      "type": "temporal",
+      "title": null
+    },
+    "y": {
+      "field": "value",
+      "type": "quantitative",
+      "title": "%"
+    },
+    "tooltip": [
+      {
+        "field": "date",
+        "type": "temporal",
+        "format": "%Y",
+        "title": "Year"
+      },
+      {
+        "field": "value",
+        "type": "quantitative",
+        "format": ".1f",
+        "title": "Inflation (%)"
+      }
+    ]
+  },
+  "config": {
+    "font": "Century Gothic, URW Gothic, sans-serif"
+  }
+}
