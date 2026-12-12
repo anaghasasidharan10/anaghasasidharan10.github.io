@@ -1,0 +1,88 @@
+/* ==========================================================
+   Shared stylesheet for anaghasasidharan10.github.io
+   Used by: index.html, portfolio.html, project.html
+   Colours and fonts are set once here, in :root
+   ========================================================== */
+
+:root {
+  --bg: #111111;        /* page background */
+  --panel: #1C1C1C;     /* cards on the landing page */
+  --line: #333333;      /* dividers and card borders */
+  --yellow: #FFE27A;    /* accent: name, bars, hover (butter) */
+  --white: #FFFFFF;     /* main text */
+  --muted: #A8A8A8;     /* secondary text */
+  /* Century Gothic if the visitor has it; close lookalikes if not */
+  --font: 'Century Gothic', CenturyGothic, 'URW Gothic', 'Avant Garde', 'Questrial', sans-serif;
+  --col: 960px;         /* width of the main column */
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { min-height: 100vh; display: flex; flex-direction: column; margin: 0; background: var(--bg); color: var(--white); font-family: var(--font); font-size: 17px; line-height: 1.6; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+h1, h2, h3 { line-height: 1.1; margin: 0; font-weight: 700; }
+
+/* ---------- top bar (same on every page) ---------- */
+.topbar { border-bottom: 1px solid var(--line); }
+.topbar .inner { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; max-width: var(--col); margin: 0 auto; }
+.topbar a { text-decoration: none; font-size: 15px; color: var(--muted); margin-left: 24px; }
+.topbar .home { margin-left: 0; color: var(--white); font-weight: 700; }
+.topbar a:hover { color: var(--yellow); }
+
+/* ---------- main column ---------- */
+.page { flex: 1; width: 100%; max-width: var(--col); margin: 0 auto; padding: 0 24px 80px; }
+.yellow-bar { height: 6px; width: 72px; background: var(--yellow); margin: 22px 0 16px; }
+.muted { color: var(--muted); }
+.eyebrow { color: var(--yellow); font-size: 15px; margin: 0 0 14px; }
+.placeholder { color: #6E6E6E; font-style: italic; }   /* delete this class once real text is in */
+
+/* ---------- landing page: hero ---------- */
+.hero { padding: 96px 0 56px; border-bottom: 1px solid var(--line); }
+.hero h1 { color: var(--yellow); font-size: clamp(52px, 8vw, 92px); line-height: 0.95; letter-spacing: -0.01em; }
+.hero .lede { max-width: 620px; font-size: 19px; margin: 0; }
+
+/* ---------- landing page: course section ---------- */
+.course { padding-top: 56px; }
+.course h2 { font-size: clamp(30px, 4vw, 44px); color: var(--white); max-width: 760px; }
+.course .lede { max-width: 640px; margin: 16px 0 32px; }
+.buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+.btn { display: inline-block; padding: 12px 24px; border-radius: 30px; font-weight: 700; font-size: 15px; text-decoration: none; border: 2px solid var(--yellow); }
+.btn.solid { background: var(--yellow); color: var(--bg); }
+.btn.ghost { color: var(--yellow); }
+.btn:hover { background: var(--white); border-color: var(--white); color: var(--bg); }
+
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.card { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 30px; text-decoration: none; transition: border-color 0.15s; }
+.card:hover { border-color: var(--yellow); }
+.card:hover h3 { color: var(--yellow); }
+.card .label { color: var(--muted); font-size: 14px; }
+.card h3 { font-size: 30px; color: var(--white); margin: 6px 0 12px; }
+.card p { margin: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags span { border: 1px solid var(--line); color: var(--muted); border-radius: 20px; padding: 3px 12px; font-size: 13px; }
+
+/* ---------- portfolio and project pages ---------- */
+.page-head { padding: 64px 0 8px; }
+.page-head h1 { font-size: clamp(40px, 6vw, 64px); }
+.challenge { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 28px; }
+.challenge h2 { font-size: 26px; margin-bottom: 6px; }
+.challenge h2 .tag { display: inline-block; background: var(--yellow); color: var(--bg); border-radius: 20px; padding: 2px 12px; font-size: 15px; margin-right: 10px; vertical-align: 4px; }
+/* charts sit on white cards so the default Vega-Lite styling stays readable */
+.figure { background: var(--white); color: #16191C; border-radius: 16px; padding: 20px; margin: 18px 0 0; overflow-x: auto; }
+.figure h3 { font-size: 18px; margin-bottom: 4px; }
+.figure p { font-size: 14px; margin: 0 0 10px; color: #5A6066; }
+.figure .chart { min-height: 200px; }
+.prose h2 { font-size: 28px; color: var(--white); margin: 52px 0 14px; }
+
+/* ---------- footer ---------- */
+footer { border-top: 1px solid var(--line); }
+footer .inner { max-width: var(--col); margin: 0 auto; padding: 24px; display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--yellow); }
+
+/* ---------- phones ---------- */
+@media (max-width: 720px) {
+  .cards { grid-template-columns: 1fr; }
+  .hero { padding-top: 56px; }
+}
