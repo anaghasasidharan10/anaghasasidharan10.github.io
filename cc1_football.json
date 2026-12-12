@@ -1,0 +1,50 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Effect of COVID-19 infection on footballers' passing performance. Data: Economics Observatory.",
+  "width": 400,
+  "height": 400,
+  "data": {
+    "url": "https://raw.githubusercontent.com/EconomicsObservatory/ECOvisualisations/main/articles/2021-09-16-what-does-football-reveal-about-the-impact-of-covid-19-on-work-performance/data/fig3_pass.csv"
+  },
+  "encoding": {
+    "x": {
+      "field": "x",
+      "type": "nominal",
+      "sort": null,
+      "title": "← days before | days after infection →",
+      "axis": {"labelAngle": 0}
+    }
+  },
+  "layer": [
+    {
+      "mark": {"type": "area", "color": "#36B7B4", "opacity": 0.4},
+      "encoding": {
+        "y": {"field": "e1", "type": "quantitative"},
+        "y2": {"field": "e2"}
+      }
+    },
+    {
+      "mark": {"type": "line", "color": "#36B7B4", "point": {"color": "#36B7B4"}},
+      "encoding": {
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "title": "Effect on pass performance",
+          "scale": {"domain": [-0.16, 0.06]}
+        }
+      }
+    },
+    {
+      "mark": {"type": "rule", "color": "#676A86", "strokeDash": [5, 5]},
+      "encoding": {"y": {"datum": 0}}
+    },
+    {
+      "mark": {"type": "rule", "color": "#E6224B", "xOffset": 25},
+      "encoding": {"x": {"datum": "75"}}
+    }
+  ],
+  "config": {
+    "view": {"stroke": null},
+    "axis": {"labelColor": "#676A86", "titleColor": "#676A86", "domainColor": "#676A86", "tickColor": "#676A86", "grid": false}
+  }
+}

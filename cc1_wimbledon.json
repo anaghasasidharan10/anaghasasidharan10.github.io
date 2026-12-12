@@ -1,0 +1,38 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Wimbledon total prize money, 1968-2025. Data: Economics Observatory.",
+  "width": 400,
+  "height": 400,
+  "data": {"url": "wimbledon_prize_money.csv"},
+  "layer": [
+    {
+      "data": {"values": [{"start": "2020-01-01", "end": "2021-01-01"}]},
+      "mark": {"type": "rect", "color": "#E5E5E5"},
+      "encoding": {
+        "x": {"field": "start", "type": "temporal"},
+        "x2": {"field": "end"}
+      }
+    },
+    {
+      "mark": {"type": "bar", "color": "#179FDB"},
+      "encoding": {
+        "x": {"field": "year", "type": "temporal", "timeUnit": "year", "title": null},
+        "y": {
+          "field": "prize_money",
+          "type": "quantitative",
+          "title": null,
+          "axis": {"labelExpr": "'£' + datum.value / 1000000 + 'm'"}
+        },
+        "tooltip": [
+          {"field": "year", "type": "temporal", "timeUnit": "year", "title": "Year"},
+          {"field": "prize_money", "type": "quantitative", "format": ",", "title": "Prize money (£)"}
+        ]
+      }
+    }
+  ],
+  "config": {
+    "view": {"stroke": null},
+    "axis": {"labelColor": "#676A86", "domainColor": "#676A86", "tickColor": "#676A86", "gridDash": [2, 2]},
+    "axisX": {"grid": false}
+  }
+}

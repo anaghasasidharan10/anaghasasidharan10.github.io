@@ -1,93 +1,90 @@
-/* ==========================================================
-   Shared stylesheet for anaghasasidharan10.github.io
-   Used by: index.html, portfolio.html, project.html
-   Colours and fonts are set once here, in :root
-   ========================================================== */
+/* Anagha Sasidharan - site styles */
 
 :root {
-  --bg: #111111;        /* page background */
-  --panel: #1C1C1C;     /* cards on the landing page */
-  --line: #333333;      /* dividers and card borders */
-  --yellow: #FFE27A;    /* accent: name, bars, hover (butter) */
-  --white: #FFFFFF;     /* main text */
-  --muted: #A8A8A8;     /* secondary text */
-  /* Century Gothic if the visitor has it; close lookalikes if not */
+  --bg: #111111;
+  --panel: #1C1C1C;
+  --line: #333333;
+  --yellow: #FFE27A;
+  --white: #FFFFFF;
+  --muted: #A8A8A8;
   --font: 'Century Gothic', CenturyGothic, 'URW Gothic', 'Avant Garde', 'Questrial', sans-serif;
-  --col: 960px;         /* width of the home page, top bar and footer */
-  --text: 580px;        /* reading column on portfolio and project pages */
-  --wide: 620px;        /* figures, slightly wider than the text */
+  --col: 960px;
+  --text: 580px;
   color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
-body { min-height: 100vh; display: flex; flex-direction: column; margin: 0; background: var(--bg); color: var(--white); font-family: var(--font); font-size: 17px; line-height: 1.6; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
 a { color: inherit; }
 a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
-h1, h2, h3 { line-height: 1.1; margin: 0; font-weight: 700; }
+h1, h2, h3 { margin: 0; line-height: 1.1; font-weight: 700; }
 
-/* ---------- top bar (same on every page) ---------- */
+/* Top bar */
 .topbar { border-bottom: 1px solid var(--line); }
-.topbar .inner { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; max-width: var(--col); margin: 0 auto; }
-.topbar a { text-decoration: none; font-size: 15px; color: var(--muted); margin-left: 24px; }
+.topbar .inner { display: flex; justify-content: space-between; align-items: center; max-width: var(--col); margin: 0 auto; padding: 20px 24px; }
+.topbar a { margin-left: 24px; color: var(--muted); font-size: 15px; text-decoration: none; }
 .topbar .home { margin-left: 0; color: var(--white); font-weight: 700; }
 .topbar a:hover { color: var(--yellow); }
 
-/* ---------- main column ---------- */
+/* Layout */
 .page { flex: 1; width: 100%; max-width: var(--col); margin: 0 auto; padding: 0 24px 80px; }
-.yellow-bar { height: 6px; width: 72px; background: var(--yellow); margin: 22px 0 16px; }
+.page.narrow { max-width: calc(var(--text) + 48px); }
+.yellow-bar { width: 72px; height: 6px; margin: 22px 0 16px; background: var(--yellow); }
 .muted { color: var(--muted); }
-.eyebrow { color: var(--yellow); font-size: 15px; margin: 0 0 14px; }
-.placeholder { color: #6E6E6E; font-style: italic; }   /* delete this class once real text is in */
+.eyebrow { margin: 0 0 14px; color: var(--yellow); font-size: 15px; }
 
-/* ---------- landing page: hero ---------- */
+/* Home */
 .hero { padding: 96px 0 56px; border-bottom: 1px solid var(--line); }
 .hero h1 { color: var(--yellow); font-size: clamp(52px, 8vw, 92px); line-height: 0.95; letter-spacing: -0.01em; }
-.hero .lede { max-width: 620px; font-size: 19px; margin: 0; }
+.hero .lede { max-width: 620px; margin: 0; font-size: 19px; }
 
-/* ---------- landing page: course section ---------- */
 .course { padding-top: 56px; }
-.course h2 { font-size: clamp(30px, 4vw, 44px); color: var(--white); max-width: 760px; }
+.course h2 { max-width: 760px; font-size: clamp(30px, 4vw, 44px); }
 .course .lede { max-width: 640px; margin: 16px 0 32px; }
-.buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
-.btn { display: inline-block; padding: 12px 24px; border-radius: 30px; font-weight: 700; font-size: 15px; text-decoration: none; border: 2px solid var(--yellow); }
-.btn.solid { background: var(--yellow); color: var(--bg); }
-.btn.ghost { color: var(--yellow); }
-.btn:hover { background: var(--white); border-color: var(--white); color: var(--bg); }
 
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.card { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 30px; text-decoration: none; transition: border-color 0.15s; }
+.card { display: block; padding: 30px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; text-decoration: none; transition: border-color 0.15s; }
+.card .label { color: var(--muted); font-size: 14px; }
+.card h3 { margin: 6px 0 12px; font-size: 30px; }
+.card p { margin: 0; }
 .card:hover { border-color: var(--yellow); }
 .card:hover h3 { color: var(--yellow); }
-.card .label { color: var(--muted); font-size: 14px; }
-.card h3 { font-size: 30px; color: var(--white); margin: 6px 0 12px; }
-.card p { margin: 0; }
-.tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.tags span { border: 1px solid var(--line); color: var(--muted); border-radius: 20px; padding: 3px 12px; font-size: 13px; }
 
-/* ---------- portfolio and project pages: narrow, centred column ---------- */
-.page.narrow { max-width: calc(var(--text) + 48px); }
-.page.narrow .figure { width: min(var(--wide), calc(100vw - 48px)); margin-left: 50%; transform: translateX(-50%); }
+/* Portfolio and project */
 .page-head { padding: 64px 0 8px; }
 .page-head h1 { font-size: clamp(40px, 6vw, 64px); }
-.challenge { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 28px; }
-.challenge h2 { font-size: 26px; margin-bottom: 6px; }
-.challenge h2 .tag { display: inline-block; background: var(--yellow); color: var(--bg); border-radius: 20px; padding: 2px 12px; font-size: 15px; margin-right: 10px; vertical-align: 4px; }
-/* figure: title above, chart on a white panel, source below */
-.fig-title { font-size: 20px; margin: 36px 0 14px; }
-.figure { background: var(--white); border-radius: 6px; padding: 24px; aspect-ratio: 1 / 0.92; display: grid; place-items: center; overflow-x: auto; }
-.figure .chart { max-width: 100%; }
-.fig-source { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
-.prose h2 { font-size: 28px; color: var(--white); margin: 52px 0 14px; }
 
-/* ---------- footer ---------- */
+.challenge { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); }
+.challenge h2 { margin-bottom: 6px; font-size: 26px; }
+.tag { display: inline-block; margin-right: 10px; padding: 2px 12px; border-radius: 20px; background: var(--yellow); color: var(--bg); font-size: 15px; vertical-align: 4px; }
+
+.fig-title { margin: 36px 0 14px; font-size: 20px; text-align: center; }
+.figure { width: fit-content; max-width: 100%; margin: 0 auto; padding: 20px; background: var(--white); border-radius: 6px; overflow-x: auto; }
+.fig-source { margin: 10px 0 0; color: var(--muted); font-size: 13px; text-align: center; }
+
+.prose h2 { margin: 52px 0 14px; font-size: 28px; }
+
+/* Footer */
 footer { border-top: 1px solid var(--line); }
-footer .inner { max-width: var(--col); margin: 0 auto; padding: 24px; display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
+footer .inner { display: flex; justify-content: space-between; max-width: var(--col); margin: 0 auto; padding: 24px; color: var(--muted); font-size: 14px; }
 footer a { text-decoration: none; }
 footer a:hover { color: var(--yellow); }
 
-/* ---------- phones ---------- */
+/* Phones */
 @media (max-width: 720px) {
   .cards { grid-template-columns: 1fr; }
   .hero { padding-top: 56px; }
-  .figure { padding: 14px; aspect-ratio: auto; display: block; }
+  .figure { padding: 12px; }
 }

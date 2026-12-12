@@ -6,6 +6,8 @@
   <title>Portfolio | Anagha Sasidharan</title>
   <link href="https://fonts.googleapis.com/css2?family=Questrial&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
+  <!-- Vega-Lite -->
   <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
@@ -29,24 +31,17 @@
       <div class="yellow-bar"></div>
     </div>
 
+    <!-- CC1: Hosting -->
     <section class="challenge">
       <h2><span class="tag">CC1</span>Hosting</h2>
-      <h3 class="fig-title">Online capabilities of UK firms, by size</h3>
-      <div class="figure"><div class="chart" id="cc1-1"></div></div>
-      <p class="fig-source">Source: <a href="https://github.com/EconomicsObservatory/ECOvisualisations">Economics Observatory</a></p>
-      <h3 class="fig-title">UK digital health investment, 2011–2020</h3>
-      <div class="figure"><div class="chart" id="cc1-2"></div></div>
-      <p class="fig-source">Source: <a href="https://github.com/EconomicsObservatory/ECOvisualisations">Economics Observatory</a></p>
-    </section>
 
-    <section class="challenge">
-      <h2><span class="tag">CC2</span>Building</h2>
-      <h3 class="fig-title">UK GDP, 1955–2026</h3>
-      <div class="figure"><div class="chart" id="cc2-1"></div></div>
-      <p class="fig-source">Chained volume measures, seasonally adjusted, quarterly. Source: ONS</p>
-      <h3 class="fig-title">Inflation in India, 1960–2023</h3>
-      <div class="figure"><div class="chart" id="cc2-2"></div></div>
-      <p class="fig-source">Consumer prices, annual % change. Source: Economics Observatory API</p>
+      <h3 class="fig-title">Wimbledon prize money, 1968–2025</h3>
+      <div class="figure"><div class="chart" id="cc1_chart1"></div></div>
+      <p class="fig-source">Total prize pot. No tournament in 2020. Source: <a href="https://github.com/EconomicsObservatory/datavis">Economics Observatory</a></p>
+
+      <h3 class="fig-title">Football without fans: passing after Covid infection</h3>
+      <div class="figure"><div class="chart" id="cc1_chart2"></div></div>
+      <p class="fig-source">Source: <a href="https://github.com/EconomicsObservatory/ECOvisualisations">Economics Observatory</a></p>
     </section>
   </main>
 
@@ -58,17 +53,12 @@
   </footer>
 
   <script>
-    const opts = { actions: false };
-    const eco = "https://raw.githubusercontent.com/EconomicsObservatory/ECOvisualisations/main/articles/";
+    // CC1
+    let cc1_chart1 = "cc1_wimbledon.json";
+    let cc1_chart2 = "cc1_football.json";
 
-    const charts = {
-      "#cc1-1": eco + "2021-05-26-update-are-small-businesses-ready-to-compete-as-consumers-move-online/visualisation/fig3_online.json",
-      "#cc1-2": eco + "2021-06-15-how-is-covid-19-catalysing-changes-in-digital-health/visualisation/fig1_ehealth.json",
-      "#cc2-1": "gdp_chart.json",
-      "#cc2-2": "india_inflation.json"
-    };
-
-    for (const [id, spec] of Object.entries(charts)) vegaEmbed(id, spec, opts);
+    vegaEmbed('#cc1_chart1', cc1_chart1, {actions: false});
+    vegaEmbed('#cc1_chart2', cc1_chart2, {actions: false});
   </script>
 </body>
 </html>
