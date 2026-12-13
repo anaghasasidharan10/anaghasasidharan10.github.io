@@ -88,3 +88,4 @@ footer a:hover { color: var(--yellow); }
   .hero { padding-top: 56px; }
   .figure { padding: 12px; }
 }
+.challenge h2 + .figure, .fig-source + .figure { margin-top: 36px; }

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Renewable electricity output in India",
+    "anchor": "start",
+    "subtitle": "Annual output from renewable sources | Source: IEA via ECO API",
+    "fontSize": 14,
+    "subtitleFontSize": 12,
+    "color": "#000000",
+    "subtitleColor": "#000000"
+  },
+  "height": 400,
+  "width": 400,
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "background": "#ffffff",
+  "view": {
+    "fill": "#ffffff",
+    "strokeOpacity": 0
+  },
+  "data": {
+    "url": "https://api.economicsobservatory.com/ind/rGWh?vega",
+    "format": {
+      "type": "json"
+    }
+  },
+  "mark": {
+    "type": "area",
+    "color": "#74a7fe",
+    "strokeWidth": 2
+  },
+  "encoding": {
+    "x": {
+      "field": "date",
+      "type": "temporal",
+      "axis": {
+        "title": "",
+        "titleColor": "#122B39",
+        "grid": false
+      }
+    },
+    "y": {
+      "field": "value",
+      "type": "quantitative",
+      "axis": {
+        "title": "Gigawatt hours (GWh)",
+        "titleColor": "#122B39",
+        "grid": false
+      }
+    }
+  }
+}

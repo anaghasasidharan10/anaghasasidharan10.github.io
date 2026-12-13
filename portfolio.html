@@ -33,7 +33,7 @@
 
     <!-- CC1: Hosting -->
     <section class="challenge">
-      <h2><span class="tag">CC1</span>Hosting</h2>
+      <h2><span class="tag">Coding Challenge 1</span>Hosting</h2>
 
       <h3 class="fig-title">Wimbledon prize money, 1968–2025</h3>
       <div class="figure"><div class="chart" id="cc1_chart1"></div></div>
@@ -42,6 +42,15 @@
       <h3 class="fig-title">Football without fans: passing after Covid infection</h3>
       <div class="figure"><div class="chart" id="cc1_chart2"></div></div>
       <p class="fig-source">Source: <a href="https://github.com/EconomicsObservatory/ECOvisualisations">Economics Observatory</a></p>
+    </section>
+    <section class="challenge">
+      <h2><span class="tag">Coding Challenge 2</span>Building</h2>
+
+      <div class="figure"><div class="chart" id="cc2_chart1"></div></div>
+      <p class="fig-source">Built with the <a href="https://www.economicsobservatory.com/create">Economics Observatory Data Hub</a></p>
+
+      <div class="figure"><div class="chart" id="cc2_chart2"></div></div>
+      <p class="fig-source">Built with the <a href="https://www.economicsobservatory.com/create">Economics Observatory Data Hub</a></p>
     </section>
   </main>
 
@@ -59,6 +68,12 @@
 
     vegaEmbed('#cc1_chart1', cc1_chart1, {actions: false});
     vegaEmbed('#cc1_chart2', cc1_chart2, {actions: false});
+    // CC2
+    let cc2_chart1 = "cc2_chart1.json";
+    let cc2_chart2 = "cc2_chart2.json";
+
+    vegaEmbed('#cc2_chart1', cc2_chart1, {actions: false});
+    vegaEmbed('#cc2_chart2', cc2_chart2, {actions: false});
   </script>
 </body>
 </html>
