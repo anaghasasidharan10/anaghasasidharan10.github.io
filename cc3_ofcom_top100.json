@@ -1,0 +1,34 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "How the most-visited porn sites responded to UK age-check rules",
+    "subtitle": ["Top 100 pornography services in the UK, as of October 2026", "Source: Ofcom, Online Safety Act: Update on Industry Compliance 2026"],
+    "anchor": "start"
+  },
+  "width": 380,
+  "height": 140,
+  "data": {"url": "https://raw.githubusercontent.com/anaghasasidharan10/anaghasasidharan10.github.io/main/ofcom_top100_age_checks.csv"},
+  "encoding": {
+    "y": {"field": "status", "type": "nominal", "title": null, "sort": ["Age checks in place", "Blocked UK users", "Neither"]},
+    "x": {"field": "services", "type": "quantitative", "title": "Number of services (out of 100)", "scale": {"domain": [0, 100]}}
+  },
+  "layer": [
+    {
+      "mark": {"type": "bar", "height": {"band": 0.6}},
+      "encoding": {
+        "color": {
+          "field": "status", "type": "nominal", "legend": null,
+          "scale": {"domain": ["Age checks in place", "Blocked UK users", "Neither"], "range": ["#0f6e6e", "#d95f02", "#9a9a9a"]}
+        },
+        "tooltip": [
+          {"field": "status", "title": "Response"},
+          {"field": "services", "type": "quantitative", "title": "Services"}
+        ]
+      }
+    },
+    {
+      "mark": {"type": "text", "align": "left", "dx": 6, "fontWeight": "bold"},
+      "encoding": {"text": {"field": "services", "type": "quantitative"}}
+    }
+  ]
+}
