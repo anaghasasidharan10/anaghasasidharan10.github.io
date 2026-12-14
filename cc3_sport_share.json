@@ -1,5 +1,5 @@
 {
-  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "title": {
     "text": "India's sports budget: grassroots vs elite",
     "subtitle": ["% of the Sports Ministry's annual budget (budget estimates)", "Source: Union Budget, Expenditure Budget, Demand No. 102"],
@@ -7,7 +7,7 @@
   },
   "width": 380,
   "height": 250,
-  "data": {"url": "https://raw.githubusercontent.com/anaghasasidharan10/anaghasasidharan10.github.io/main/data/sport_budget_share.csv"},
+  "data": {"url": "https://raw.githubusercontent.com/anaghasasidharan10/anaghasasidharan10.github.io/main/sport_budget_share.csv"},
   "encoding": {
     "x": {"field": "year", "type": "ordinal", "title": null, "axis": {"labelAngle": 0}},
     "y": {"field": "share", "type": "quantitative", "title": "% of ministry budget", "scale": {"domain": [0, 40]}},

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "title": {
     "text": "How much of each budget was actually spent",
     "subtitle": [
@@ -11,7 +11,7 @@
   "width": 380,
   "height": 250,
   "data": {
-    "url": "https://raw.githubusercontent.com/anaghasasidharan10/anaghasasidharan10.github.io/main/data/sport_budget_spent.csv"
+    "url": "https://raw.githubusercontent.com/anaghasasidharan10/anaghasasidharan10.github.io/main/sport_budget_spent.csv"
   },
   "layer": [
     {

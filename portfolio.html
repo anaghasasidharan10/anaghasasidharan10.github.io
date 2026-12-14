@@ -52,6 +52,18 @@
       <div class="figure"><div class="chart" id="cc2_chart2"></div></div>
       <p class="fig-source">Built with the <a href="https://www.economicsobservatory.com/create">Economics Observatory Data Hub</a></p>
     </section>
+    <section class="challenge">
+      <h2><span class="tag">Coding Challenge 3</span>Policy debate</h2>
+      <p></p>
+
+      <div class="figure"><div class="chart" id="cc3_chart1"></div></div>
+      <p class="fig-source">Source: <a href="https://indiabudget.gov.in/budget2023-24/doc/eb/sbe102.pdf">Union Budget 2023–24</a>, <a href="https://indiabudget.gov.in/budget2024-25/doc/eb/sbe102.pdf">2024–25</a>, <a href="https://www.indiabudget.gov.in/doc/eb/sbe102.pdf">2026–27</a> (Demand No. 102)</p>
+
+      <div class="figure"><div class="chart" id="cc3_chart2"></div></div>
+      <p class="fig-source">Source: as above, plus <a href="https://yas.nic.in/sites/default/files/DDG%202025-26_Demand%20NO.102.pdf">Detailed Demands for Grants 2025–26</a></p>
+
+      <p></p>
+    </section>
   </main>
 
   <footer>
@@ -75,6 +87,13 @@
 
     vegaEmbed('#cc2_chart1', cc2_chart1);
     vegaEmbed('#cc2_chart2', cc2_chart2);
+
+    // CC3
+    let cc3_chart1 = "cc3_sport_share.json";
+    let cc3_chart2 = "cc3_sport_spent.json";
+
+    vegaEmbed('#cc3_chart1', cc3_chart1);
+    vegaEmbed('#cc3_chart2', cc3_chart2);
   </script>
 </body>
 </html>
