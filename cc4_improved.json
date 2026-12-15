@@ -1,0 +1,43 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 460,
+  "height": 260,
+  "title": {"text": "Petrol price in Delhi (₹ per litre)", "anchor": "start", "fontSize": 15},
+  "data": {
+    "values": [
+      {"date": "2004-05-16", "price": 33.71},
+      {"date": "2009-05-16", "price": 40.62},
+      {"date": "2014-05-16", "price": 71.41},
+      {"date": "2018-09-10", "price": 80.73}
+    ]
+  },
+  "encoding": {
+    "x": {
+      "field": "date",
+      "type": "temporal",
+      "title": null,
+      "scale": {"domain": ["2003-06-01", "2019-06-01"]},
+      "axis": {"format": "%Y", "values": ["2004-01-01", "2006-01-01", "2008-01-01", "2010-01-01", "2012-01-01", "2014-01-01", "2016-01-01", "2018-01-01"], "grid": false}
+    },
+    "y": {
+      "field": "price",
+      "type": "quantitative",
+      "title": null,
+      "scale": {"domain": [0, 90]},
+      "axis": {"values": [0, 20, 40, 60, 80], "labelExpr": "'₹' + datum.label"}
+    }
+  },
+  "layer": [
+    {"mark": {"type": "line", "color": "#1f5f8b", "strokeWidth": 2.5}},
+    {"mark": {"type": "point", "filled": true, "size": 70, "color": "#1f5f8b"}},
+    {
+      "mark": {"type": "text", "dy": -14, "fontSize": 12, "fontWeight": "bold", "color": "#1f5f8b"},
+      "encoding": {"text": {"field": "price", "type": "quantitative", "format": ".2f"}}
+    }
+  ],
+  "config": {
+    "view": {"stroke": null},
+    "font": "Arial",
+    "axis": {"labelFontSize": 12, "labelColor": "#555"}
+  }
+}
