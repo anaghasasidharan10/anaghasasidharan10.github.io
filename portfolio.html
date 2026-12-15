@@ -64,6 +64,17 @@
 
       <p>Of the top 100 porn-sites, 27 neither age-gate nor block UK users. Yet in 2026, only 14 platforms in total were fined, signalling slow enforcement.</p>
     </section>
+     <section class="challenge">
+      <h2><span class="tag">Coding Challenge 4</span>Replication</h2>
+
+      <h3 class="fig-title">Original</h3>
+      <div class="figure"><img src="bjp_petrol_original.png" alt="BJP chart: Truth of Hike in Petroleum Prices, September 2018" style="max-width:100%;"></div>
+      <p class="fig-source">Source: BJP (@BJP4India), September 2018, as reported by <a href="https://scroll.in/article/893896/this-one-chart-is-the-perfect-illustration-of-the-truth-of-the-bjp-government">Scroll.in</a></p>
+
+      <h3 class="fig-title">Replication</h3>
+      <div class="figure"><div class="chart" id="cc4_chart1"></div></div>
+      <p class="fig-source">Rebuilt in Vega-Lite. Bar heights traced from the original.</p>
+    </section>
   </main>
 
   <footer>
@@ -94,6 +105,10 @@
 
     vegaEmbed('#cc3_chart1', cc3_chart1);
     vegaEmbed('#cc3_chart2', cc3_chart2);
+    // CC4
+    let cc4_chart1 = "cc4_replica.json";
+
+    vegaEmbed('#cc4_chart1', cc4_chart1);
   </script>
 </body>
 </html>
