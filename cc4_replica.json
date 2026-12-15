@@ -1,0 +1,80 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 420,
+  "height": 300,
+  "background": "#3e4043",
+  "padding": 20,
+  "title": {
+    "text": ["Truth of Hike in", "PETROLEUM PRICES"],
+    "subtitle": "% Increase in Petrol Prices",
+    "color": "#f5b335",
+    "fontSize": 30,
+    "subtitleColor": "#f5d547",
+    "subtitleFontSize": 18,
+    "anchor": "middle",
+    "offset": 20
+  },
+  "data": {
+    "values": [
+      {"date": "16 May 2004", "price": 33.71, "drawn": 218, "pct": "", "latest": "no"},
+      {"date": "16 May 2009", "price": 40.62, "drawn": 270, "pct": "20.5%", "latest": "no"},
+      {"date": "16 May 2014", "price": 71.41, "drawn": 372, "pct": "75.8%", "latest": "no"},
+      {"date": "10 Sept. 2018", "price": 80.73, "drawn": 233, "pct": "13%", "latest": "yes"}
+    ]
+  },
+  "encoding": {
+    "x": {
+      "field": "date",
+      "type": "ordinal",
+      "sort": null,
+      "title": "(Retail Selling Price in Delhi)",
+      "axis": {
+        "labelAngle": 0,
+        "labelColor": "white",
+        "labelFontSize": 13,
+        "labelFontWeight": "bold",
+        "titleColor": "white",
+        "titlePadding": 20,
+        "domain": false,
+        "ticks": false
+      }
+    },
+    "y": {
+      "field": "drawn",
+      "type": "quantitative",
+      "scale": {"domain": [0, 400]},
+      "axis": null
+    }
+  },
+  "layer": [
+    {
+      "mark": {"type": "bar", "width": 60},
+      "encoding": {
+        "color": {
+          "field": "latest",
+          "type": "nominal",
+          "scale": {"domain": ["no", "yes"], "range": ["#6ef3b4", "#f5d547"]},
+          "legend": null
+        }
+      }
+    },
+    {
+      "mark": {"type": "text", "baseline": "top", "dy": 10, "fontSize": 18, "fontWeight": "bold", "lineBreak": "|"},
+      "encoding": {"text": {"field": "label"}}
+    },
+    {
+      "mark": {"type": "text", "dx": -45, "dy": -30, "fontSize": 17, "fontWeight": "bold"},
+      "encoding": {
+        "text": {"field": "pct"},
+        "color": {
+          "field": "latest",
+          "type": "nominal",
+          "scale": {"domain": ["no", "yes"], "range": ["#6ef3b4", "#f5d547"]},
+          "legend": null
+        }
+      }
+    }
+  ],
+  "transform": [{"calculate": "'₹|' + format(datum.price, '.2f')", "as": "label"}],
+  "config": {"view": {"stroke": null}, "font": "Arial"}
+}
