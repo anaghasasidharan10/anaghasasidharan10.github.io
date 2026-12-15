@@ -74,6 +74,9 @@
       <h3 class="fig-title">Replication</h3>
       <div class="figure"><div class="chart" id="cc4_chart1"></div></div>
       <p class="fig-source">Rebuilt in Vega-Lite. Bar heights traced from the original.</p>
+       <h3 class="fig-title">Improved</h3>
+      <div class="figure"><div class="chart" id="cc4_chart2"></div></div>
+      <p class="fig-source">I've changed the height to match the numbers, fixed the axis, and time spacing. The usage of line shows the price changing over time more effectively. </p>
     </section>
   </main>
 
@@ -107,8 +110,10 @@
     vegaEmbed('#cc3_chart2', cc3_chart2);
     // CC4
     let cc4_chart1 = "cc4_replica.json";
+    let cc4_chart2 = "cc4_improved.json";
 
     vegaEmbed('#cc4_chart1', cc4_chart1);
+    vegaEmbed('#cc4_chart2', cc4_chart2);
   </script>
 </body>
 </html>
